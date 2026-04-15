@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Temperature Converter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0a0f1c;
+    overflow:hidden;
+}
+
+/* Animated Background */
+body::before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,#38bdf8,#818cf8);
+    filter:blur(120px);
+    top:10%;
+    left:10%;
+    animation:move1 6s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,#22c55e,#38bdf8);
+    filter:blur(120px);
+    bottom:10%;
+    right:10%;
+    animation:move2 6s infinite alternate;
+}
+
+@keyframes move1{
+    from{transform:translateY(0px);}
+    to{transform:translateY(60px);}
+}
+
+@keyframes move2{
+    from{transform:translateY(0px);}
+    to{transform:translateY(-60px);}
+}
+
+/* CARD */
+.container{
+    width:360px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 40px rgba(56,189,248,0.2);
+    text-align:center;
+    z-index:10;
+}
+
+/* TITLE */
+h1{
+    color:white;
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+h1 span{
+    color:#38bdf8;
+}
+
+p{
+    color:#aaa;
+    font-size:13px;
+    margin-bottom:25px;
+}
+
+/* INPUT */
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background:#111827;
+    color:white;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#38bdf8,#818cf8);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* RESULT */
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:12px;
+    background:#111827;
+    color:#38bdf8;
+    font-size:18px;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Neon <span>Converter</span></h1>
+    <p>Convert temperature instantly</p>
+
+    <input type="number" id="temp" placeholder="Enter temperature">
+
+    <select id="from">
+        <option>Celsius</option>
+        <option>Fahrenheit</option>
+        <option>Kelvin</option>
+    </select>
+
+    <select id="to">
+        <option>Fahrenheit</option>
+        <option>Celsius</option>
+        <option>Kelvin</option>
+    </select>
+
+    <button onclick="convert()">Convert</button>
+
+    <div class="result" id="result">Result: --</div>
+
+</div>
+
+<script>
+function convert(){
+    let temp = parseFloat(document.getElementById("temp").value);
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+    let result = 0;
+
+    if(isNaN(temp)){
+        document.getElementById("result").innerText = "Enter valid number";
+        return;
+    }
+
+    // Celsius conversions
+    if(from === "Celsius" && to === "Fahrenheit"){
+        result = (temp * 9/5) + 32;
+    }
+    else if(from === "Celsius" && to === "Kelvin"){
+        result = temp + 273.15;
+    }
+    else if(from === "Fahrenheit" && to === "Celsius"){
+        result = (temp - 32) * 5/9;
+    }
+    else if(from === "Fahrenheit" && to === "Kelvin"){
+        result = (temp - 32) * 5/9 + 273.15;
+    }
+    else if(from === "Kelvin" && to === "Celsius"){
+        result = temp - 273.15;
+    }
+    else if(from === "Kelvin" && to === "Fahrenheit"){
+        result = (temp - 273.15) * 9/5 + 32;
+    }
+    else{
+        result = temp;
+    }
+
+    document.getElementById("result").innerText =
+        "Result: " + result.toFixed(2);
+}
+</script>
+
+</body>
+</html>
